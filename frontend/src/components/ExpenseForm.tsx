@@ -3,10 +3,10 @@
  */
 
 import React from "react";
-import { ExpenseFormData } from "../types";
 import { EXPENSE_CATEGORIES } from "../constants/categories";
-import { TextField, SelectBox, Button } from "../vibes";
 import { useExpenseForm } from "../hooks/useExpenseForm";
+import { ExpenseFormData } from "../types";
+import { Button, SelectBox, TextField } from "../vibes";
 
 interface ExpenseFormProps {
   initialData?: Partial<ExpenseFormData>;
@@ -87,6 +87,7 @@ export function ExpenseForm({
         error={errors.date}
         fullWidth
         required
+        max={new Date().toISOString().split("T")[0]}
       />
 
       <div style={buttonGroupStyle}>
